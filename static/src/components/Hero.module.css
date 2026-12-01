@@ -1,0 +1,172 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  padding: clamp(40px, 6vw, 88px) 0;
+}
+
+.title {
+  max-width: 11ch;
+  font-size: clamp(3.2rem, 6.6vw, 6.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+  font-weight: 600;
+}
+
+.intro {
+  max-width: 39ch;
+  margin: 24px 0 32px;
+  color: var(--graphite);
+  font-size: 1.16rem;
+}
+
+.form {
+  max-width: 460px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 0.9rem;
+  color: var(--graphite);
+}
+
+.field select,
+.field input {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--carbon);
+  background: #fafaf4;
+  border: 1px solid var(--graphite);
+  border-radius: var(--radius);
+}
+
+.field input::placeholder {
+  color: var(--graphite);
+  opacity: 0.7;
+}
+
+.button {
+  margin-top: 12px;
+  padding: 13px 20px;
+  font: inherit;
+  color: var(--paper);
+  background: var(--carbon);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--forest);
+}
+
+.error {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--forest);
+  font-weight: 600;
+}
+
+/* The drawing: a dotted Moss field with construction lines, and the response
+   panel raised on a hard Forest edge like the dark face of a bar. */
+.field_drawing {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: 390px;
+  padding: 48px clamp(24px, 4vw, 56px) 56px 40px;
+  background-color: var(--moss);
+  background-image: radial-gradient(var(--field) 0.85px, transparent 1.1px);
+  background-size: 15px 15px;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  background: var(--carbon);
+  color: var(--paper);
+  border-radius: var(--radius);
+  box-shadow: 12px 12px 0 var(--forest);
+  padding: 20px 24px;
+  overflow-x: auto;
+}
+
+.panel pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.15vw, 0.95rem);
+  line-height: 1.7;
+}
+
+.command {
+  color: var(--moss);
+}
+
+.key {
+  color: var(--sage);
+}
+
+.str {
+  color: var(--moss);
+}
+
+.caption {
+  position: absolute;
+  left: 40px;
+  bottom: 16px;
+  font-size: 0.85rem;
+  color: var(--forest);
+}
+
+@media (max-width: 860px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .field_drawing {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+
+  .field_drawing {
+    padding: 28px 20px 48px 16px;
+  }
+
+  .caption {
+    left: 16px;
+  }
+
+  .panel pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

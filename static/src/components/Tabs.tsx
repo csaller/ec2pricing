@@ -16,10 +16,14 @@ export default function Tabs(props: TabsProps) {
 
   return (
     <div>
-      <div class={styles.tabs}>
+      <div class={styles.tabs} role="tablist">
         <For each={props.tabs}>
           {(tab) => (
             <button
+              role="tab"
+              id={`tab-${tab.id}`}
+              aria-selected={active() === tab.id}
+              aria-controls={`panel-${tab.id}`}
               class={`${styles.tab} ${active() === tab.id ? styles.active : ""}`}
               onClick={() => setActive(tab.id)}
             >
@@ -31,8 +35,10 @@ export default function Tabs(props: TabsProps) {
       <For each={props.tabs}>
         {(tab) => (
           <div
-            class={styles.tabContent}
-            style={{ display: active() === tab.id ? "block" : "none" }}
+            role="tabpanel"
+            id={`panel-${tab.id}`}
+            aria-labelledby={`tab-${tab.id}`}
+            hidden={active() !== tab.id}
           >
             {tab.content()}
           </div>

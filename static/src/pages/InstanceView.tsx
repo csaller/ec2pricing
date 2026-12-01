@@ -30,49 +30,49 @@ export default function InstanceView() {
   return (
     <div class={styles.container}>
       <nav class={styles.breadcrumb}>
-        <A href="/">Home</A>
-        <span> / </span>
+        <A href="/">Docs</A>
+        <span aria-hidden="true">/</span>
         <A href={`/${params.region}/${params.family}`}>{params.region}/{params.family}</A>
-        <span> / </span>
-        <span>{params.size}</span>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{params.size}</span>
       </nav>
 
       <Show when={data.loading}>
-        <p class={styles.loading}>Loading...</p>
+        <p class={styles.loading} role="status">Loading price</p>
       </Show>
 
       <Show when={data.error}>
         <div class={styles.error}>
-          <h2>Not Found</h2>
-          <p>Instance <code>{params.family}.{params.size}</code> not found in <code>{params.region}</code>.</p>
-          <A href="/">Back to docs</A>
+          <h2>Instance not found</h2>
+          <p>We have no price for <code>{params.family}.{params.size}</code> in <code>{params.region}</code>. Check the region and instance type, then try again.</p>
+          <A href="/">Back to the docs</A>
         </div>
       </Show>
 
       <Show when={data()}>
         {(instance) => (
           <>
-            <h2>{instance().instanceType}</h2>
-            <p class={styles.subtitle}>{instance().instanceFamily} &mdash; {params.region}</p>
+            <h1 class={styles.title}>{instance().instanceType}</h1>
+            <p class={styles.subtitle}>{instance().instanceFamily} in {params.region}</p>
 
-            <table class={styles.table}>
-              <tbody>
-                <tr><td>Instance Type</td><td>{instance().instanceType}</td></tr>
-                <tr><td>Instance Family</td><td>{instance().instanceFamily}</td></tr>
-                <tr><td>vCPU</td><td>{instance().vCPU}</td></tr>
-                <tr><td>Memory</td><td>{instance().memory}</td></tr>
-                <tr><td>Storage</td><td>{instance().storage}</td></tr>
-                <tr><td>Network Performance</td><td>{instance().networkPerformance}</td></tr>
-                <tr><td>Operating System</td><td>{instance().operatingSystem}</td></tr>
-                <tr><td>Price (hourly)</td><td class={styles.price}>${instance().price}/hr</td></tr>
-              </tbody>
-            </table>
+            <p class={styles.priceLine}>
+              <span class={styles.price}>${instance().price}</span>
+              <span class={styles.unit}>per hour, On-Demand</span>
+            </p>
 
-            <div class={styles.apiLink}>
-              API: <a href={`/${params.region}/${params.family}/${params.size}.json`}>
+            <dl class={styles.specs}>
+              <div><dt>vCPU</dt><dd>{instance().vCPU}</dd></div>
+              <div><dt>Memory</dt><dd>{instance().memory}</dd></div>
+              <div><dt>Storage</dt><dd>{instance().storage}</dd></div>
+              <div><dt>Network</dt><dd>{instance().networkPerformance}</dd></div>
+              <div><dt>Operating system</dt><dd>{instance().operatingSystem}</dd></div>
+            </dl>
+
+            <p class={styles.apiLink}>
+              JSON file: <a href={`/${params.region}/${params.family}/${params.size}.json`}>
                 /{params.region}/{params.family}/{params.size}.json
               </a>
-            </div>
+            </p>
           </>
         )}
       </Show>

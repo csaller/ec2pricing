@@ -4,71 +4,72 @@
 }
 
 .codeSection pre {
-  background: var(--color-code-bg);
-  color: var(--color-code-text);
+  margin: 0;
   padding: 20px 24px;
-  border-radius: var(--radius-md);
+  background: var(--carbon);
+  color: var(--paper);
+  border-radius: var(--radius);
   overflow-x: auto;
-  line-height: 1.55;
-  border: 1px solid var(--color-border);
-  transition: border-color 0.3s ease;
-}
-
-.codeSection:hover pre {
-  border-color: rgba(0, 212, 255, 0.1);
+  line-height: 1.6;
 }
 
 .codeSection pre code {
-  background: none;
-  color: var(--color-code-text);
-  padding: 0;
   font-family: var(--font-mono);
-  font-size: 0.85em;
-  border: none;
+  font-size: 0.875rem;
+}
+
+.copyBtn,
+.inlineCopyBtn {
+  background: transparent;
+  color: var(--sage);
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.copyBtn:hover,
+.inlineCopyBtn:hover {
+  color: var(--carbon);
+  background: var(--moss);
+  border-color: var(--moss);
+}
+
+.copyBtn:focus-visible,
+.inlineCopyBtn:focus-visible {
+  outline-color: var(--moss);
 }
 
 .copyBtn {
   position: absolute;
   top: 12px;
   right: 12px;
-  background: var(--color-surface-raised);
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
-  padding: 5px 12px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 0.75em;
-  font-weight: 500;
-  cursor: pointer;
+  padding: 4px 10px;
   opacity: 0;
-  transition: all 0.2s ease;
-  z-index: 10;
 }
 
-.codeSection:hover .copyBtn {
+.codeSection:hover .copyBtn,
+.copyBtn:focus-visible,
+.copyBtn.copied {
   opacity: 1;
 }
 
-.copyBtn:hover {
-  background: var(--color-surface-hover);
-  color: var(--color-text-bright);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
 .copied {
-  background: rgba(74, 222, 128, 0.15) !important;
-  color: var(--color-success) !important;
-  border-color: rgba(74, 222, 128, 0.3) !important;
+  color: var(--carbon);
+  background: var(--moss);
+  border-color: var(--moss);
 }
 
 .cmdLine {
   position: relative;
   display: block;
-  padding-right: 70px;
+  padding-right: 76px;
 }
 
 .command {
-  color: var(--color-accent);
+  color: var(--moss);
 }
 
 .inlineCopyBtn {
@@ -76,45 +77,30 @@
   right: 0;
   top: 50%;
   transform: translateY(-50%);
-  background: var(--color-surface-raised);
-  color: var(--color-text-muted);
-  border: 1px solid var(--color-border);
-  padding: 3px 10px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 0.75em;
-  cursor: pointer;
+  padding: 2px 9px;
   opacity: 0;
-  transition: all 0.2s ease;
 }
 
-.cmdLine:hover .inlineCopyBtn {
+.cmdLine:hover .inlineCopyBtn,
+.inlineCopyBtn:focus-visible,
+.inlineCopyBtn.copied {
   opacity: 1;
 }
 
-.inlineCopyBtn:hover {
-  background: var(--color-surface-hover);
-  color: var(--color-text-bright);
+/* Hover does not exist on touch screens, so keep the buttons visible there. */
+@media (hover: none) {
+  .copyBtn,
+  .inlineCopyBtn {
+    opacity: 1;
+  }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 680px) {
   .codeSection pre {
-    padding: 14px 16px;
+    padding: 16px;
   }
 
   .codeSection pre code {
-    font-size: 0.78em;
-  }
-
-  .copyBtn {
-    opacity: 1;
-  }
-
-  .cmdLine {
-    padding-right: 60px;
-  }
-
-  .inlineCopyBtn {
-    opacity: 1;
+    font-size: 0.8rem;
   }
 }
