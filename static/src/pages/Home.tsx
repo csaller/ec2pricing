@@ -1,26 +1,31 @@
 import CodeBlock, { CmdLine } from "../components/CodeBlock";
 import Tabs from "../components/Tabs";
 import RegionTable from "../components/RegionTable";
+import Hero from "../components/Hero";
 import styles from "./Home.module.css";
 
 export default function Home() {
   return (
     <>
-      <section class={styles.section}>
-        <h2 class={styles.sectionTitle}>Live API</h2>
-        <p class={styles.sectionSubtitle}>Fetch EC2 pricing data with a simple HTTP request. No authentication required.</p>
+      <Hero />
 
-        <h3 class={styles.h3}>Individual instance pricing</h3>
+      <section id="api" class={styles.section}>
+        <div class={styles.lead}>
+          <h2 class={styles.sectionTitle}>Endpoints</h2>
+          <p class={styles.sectionSubtitle}>Three kinds of file. Each one is a plain GET request, with no key or account.</p>
+        </div>
+        <div class={styles.body}>
+
+        <h3 class={styles.h3}>One instance</h3>
         <div class={styles.endpoint}>
           https://ec2pricing.com/{"{region}"}/{"{family}"}/{"{size}"}.json
         </div>
 
-        <p class={styles.p}><span class={styles.strong}>Examples</span></p>
+        <p class={styles.p}><span class={styles.strong}>Try it</span></p>
         <CodeBlock>
-          <span class={styles.comment}># Get t3a.medium pricing in us-east-1</span>{"\n"}
+          <span class={styles.comment}># t3a.medium in us-east-1</span>{"\n"}
           <CmdLine command="curl" text="curl https://ec2pricing.com/us-east-1/t3a/medium.json" />{"\n"}
-          {"\n"}
-          <span class={styles.comment}># Get c7g.2xlarge pricing in eu-west-1</span>{"\n"}
+          <span class={styles.comment}># c7g.2xlarge in eu-west-1</span>{"\n"}
           <CmdLine command="curl" text="curl https://ec2pricing.com/eu-west-1/c7g/2xlarge.json" />
         </CodeBlock>
 
@@ -47,18 +52,17 @@ export default function Home() {
           {`}`}
         </CodeBlock>
 
-        <h3 class={styles.h3}>Family summaries</h3>
+        <h3 class={styles.h3}>One family</h3>
         <div class={styles.endpoint}>
           https://ec2pricing.com/{"{region}"}/{"{family}"}.json
         </div>
-        <p class={styles.p}>Get all instances in a family, sorted by price.</p>
+        <p class={styles.p}>Every size in a family, sorted by price.</p>
 
-        <p class={styles.p}><span class={styles.strong}>Examples</span></p>
+        <p class={styles.p}><span class={styles.strong}>Try it</span></p>
         <CodeBlock>
-          <span class={styles.comment}># Get all t3a instances in us-east-1</span>{"\n"}
+          <span class={styles.comment}># every t3a size in us-east-1</span>{"\n"}
           <CmdLine command="curl" text="curl https://ec2pricing.com/us-east-1/t3a.json" />{"\n"}
-          {"\n"}
-          <span class={styles.comment}># Get all m7g instances in eu-west-1</span>{"\n"}
+          <span class={styles.comment}># every m7g size in eu-west-1</span>{"\n"}
           <CmdLine command="curl" text="curl https://ec2pricing.com/eu-west-1/m7g.json" />
         </CodeBlock>
 
@@ -98,17 +102,17 @@ export default function Home() {
           {`}`}
         </CodeBlock>
 
-        <div class={styles.note}>
-          All <code>price</code> values are hourly On-Demand rates in USD.
-        </div>
+        <p class={styles.note}>
+          Every <code>price</code> is an hourly On-Demand rate in USD.
+        </p>
 
-        <h3 class={styles.h3}>Master index</h3>
+        <h3 class={styles.h3}>Everything</h3>
         <CodeBlock>
-          <span class={styles.comment}># List all regions and instance types</span>{"\n"}
+          <span class={styles.comment}># every region and instance type</span>{"\n"}
           <CmdLine command="curl" text="curl https://ec2pricing.com/index.json" />
         </CodeBlock>
 
-        <p class={styles.p}>Returns a full manifest of every region and instance type:</p>
+        <p class={styles.p}>A manifest of every region and instance type:</p>
         <CodeBlock copyText={`{
   "updatedAt": "2026-02-17T06:00:00.000Z",
   "regions": {
@@ -126,11 +130,15 @@ export default function Home() {
           {"  "}{`}`}{"\n"}
           {`}`}
         </CodeBlock>
+        </div>
       </section>
 
-      <section class={styles.section}>
-        <h2 class={styles.sectionTitle}>Usage Examples</h2>
-        <p class={styles.sectionSubtitle}>Fetch EC2 pricing data in your language of choice.</p>
+      <section id="examples" class={styles.section}>
+        <div class={styles.lead}>
+          <h2 class={styles.sectionTitle}>Code samples</h2>
+          <p class={styles.sectionSubtitle}>The same two requests in JavaScript and Python.</p>
+        </div>
+        <div class={styles.body}>
 
         <Tabs
           tabs={[
@@ -139,7 +147,7 @@ export default function Home() {
               label: "JavaScript",
               content: () => (
                 <>
-                  <p class={styles.p}><span class={styles.strong}>Fetch a single instance</span></p>
+                  <p class={styles.p}><span class={styles.strong}>One instance</span></p>
                   <CodeBlock copyText={`async function getInstanceData(region, family, size) {
   const url = \`https://ec2pricing.com/\${region}/\${family}/\${size}.json\`
   const response = await fetch(url)
@@ -152,19 +160,19 @@ console.log(\`Instance: \${instanceData.instanceType}\`)
 console.log(\`Price: $\${instanceData.price}/hour\`)
 console.log(\`vCPU: \${instanceData.vCPU}, Memory: \${instanceData.memory}\`)`}>
                     <span class={styles.keyword}>async</span> <span class={styles.keyword}>function</span> <span class={styles.fn}>getInstanceData</span>(region, family, size) {`{`}{"\n"}
-                    {"  "}<span class={styles.keyword}>const</span> url = <span class={styles.string}>{"`"}https://ec2pricing.com/${"${region}"}/${"${family}"}/${"${size}"}.json{"`"}</span>{"\n"}
+                    {"  "}<span class={styles.keyword}>const</span> url = <span class={styles.string}>{"`"}https://ec2pricing.com/{"${region}"}/{"${family}"}/{"${size}"}.json{"`"}</span>{"\n"}
                     {"  "}<span class={styles.keyword}>const</span> response = <span class={styles.keyword}>await</span> <span class={styles.fn}>fetch</span>(url){"\n"}
                     {"  "}<span class={styles.keyword}>const</span> data = <span class={styles.keyword}>await</span> response.<span class={styles.fn}>json</span>(){"\n"}
                     {"  "}<span class={styles.keyword}>return</span> data{"\n"}
                     {`}`}{"\n"}
                     {"\n"}
                     <span class={styles.keyword}>const</span> instanceData = <span class={styles.keyword}>await</span> <span class={styles.fn}>getInstanceData</span>(<span class={styles.string}>'us-east-1'</span>, <span class={styles.string}>'t3a'</span>, <span class={styles.string}>'medium'</span>){"\n"}
-                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}Instance: ${"${instanceData.instanceType}"}{"`"}</span>){"\n"}
-                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}Price: $${"${instanceData.price}"}/hour{"`"}</span>){"\n"}
-                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}vCPU: ${"${instanceData.vCPU}"}, Memory: ${"${instanceData.memory}"}{"`"}</span>)
+                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}Instance: {"${instanceData.instanceType}"}{"`"}</span>){"\n"}
+                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}Price: ${"${instanceData.price}"}/hour{"`"}</span>){"\n"}
+                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}vCPU: {"${instanceData.vCPU}"}, Memory: {"${instanceData.memory}"}{"`"}</span>)
                   </CodeBlock>
 
-                  <p class={styles.p}><span class={styles.strong}>Fetch an entire family</span></p>
+                  <p class={styles.p}><span class={styles.strong}>One family</span></p>
                   <CodeBlock copyText={`async function getFamilyData(region, family) {
   const url = \`https://ec2pricing.com/\${region}/\${family}.json\`
   const response = await fetch(url)
@@ -176,15 +184,15 @@ const familyData = await getFamilyData('us-east-1', 't3a')
 console.log(\`Family: \${familyData.family}\`)
 console.log(\`Instance count: \${familyData.instances.length}\`)`}>
                     <span class={styles.keyword}>async</span> <span class={styles.keyword}>function</span> <span class={styles.fn}>getFamilyData</span>(region, family) {`{`}{"\n"}
-                    {"  "}<span class={styles.keyword}>const</span> url = <span class={styles.string}>{"`"}https://ec2pricing.com/${"${region}"}/${"${family}"}.json{"`"}</span>{"\n"}
+                    {"  "}<span class={styles.keyword}>const</span> url = <span class={styles.string}>{"`"}https://ec2pricing.com/{"${region}"}/{"${family}"}.json{"`"}</span>{"\n"}
                     {"  "}<span class={styles.keyword}>const</span> response = <span class={styles.keyword}>await</span> <span class={styles.fn}>fetch</span>(url){"\n"}
                     {"  "}<span class={styles.keyword}>const</span> data = <span class={styles.keyword}>await</span> response.<span class={styles.fn}>json</span>(){"\n"}
                     {"  "}<span class={styles.keyword}>return</span> data{"\n"}
                     {`}`}{"\n"}
                     {"\n"}
                     <span class={styles.keyword}>const</span> familyData = <span class={styles.keyword}>await</span> <span class={styles.fn}>getFamilyData</span>(<span class={styles.string}>'us-east-1'</span>, <span class={styles.string}>'t3a'</span>){"\n"}
-                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}Family: ${"${familyData.family}"}{"`"}</span>){"\n"}
-                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}Instance count: ${"${familyData.instances.length}"}{"`"}</span>)
+                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}Family: {"${familyData.family}"}{"`"}</span>){"\n"}
+                    console.<span class={styles.fn}>log</span>(<span class={styles.string}>{"`"}Instance count: {"${familyData.instances.length}"}{"`"}</span>)
                   </CodeBlock>
                 </>
               ),
@@ -194,7 +202,7 @@ console.log(\`Instance count: \${familyData.instances.length}\`)`}>
               label: "Python",
               content: () => (
                 <>
-                  <p class={styles.p}><span class={styles.strong}>Fetch a single instance</span></p>
+                  <p class={styles.p}><span class={styles.strong}>One instance</span></p>
                   <CodeBlock copyText={"import requests\n\ndef get_instance_data(region, family, size):\n    url = f\"https://ec2pricing.com/{region}/{family}/{size}.json\"\n    response = requests.get(url)\n    response.raise_for_status()\n    return response.json()\n\ninstance = get_instance_data('us-east-1', 't3a', 'medium')\nprint(f\"Instance: {instance['instanceType']}\")\nprint(f\"Price: ${instance['price']}/hour\")\nprint(f\"vCPU: {instance['vCPU']}, Memory: {instance['memory']}\")"}>
 
                     <span class={styles.keyword}>import</span> requests{"\n"}
@@ -211,7 +219,7 @@ console.log(\`Instance count: \${familyData.instances.length}\`)`}>
                     <span class={styles.fn}>print</span>(<span class={styles.string}>f"vCPU: {"{instance['vCPU']}"}, Memory: {"{instance['memory']}"}"</span>)
                   </CodeBlock>
 
-                  <p class={styles.p}><span class={styles.strong}>Fetch an entire family</span></p>
+                  <p class={styles.p}><span class={styles.strong}>One family</span></p>
                   <CodeBlock copyText={"import requests\n\ndef get_family_data(region, family):\n    url = f\"https://ec2pricing.com/{region}/{family}.json\"\n    response = requests.get(url)\n    response.raise_for_status()\n    return response.json()\n\nfamily_data = get_family_data('us-east-1', 't3a')\nprint(f\"Family: {family_data['family']}\")\nprint(f\"Instance count: {len(family_data['instances'])}\")"}>
 
                     <span class={styles.keyword}>import</span> requests{"\n"}
@@ -231,31 +239,36 @@ console.log(\`Instance count: \${familyData.instances.length}\`)`}>
             },
           ]}
         />
+        </div>
       </section>
 
-      <section class={styles.section}>
-        <h2 class={styles.sectionTitle}>Supported Regions</h2>
-        <p class={styles.sectionSubtitle}>34 AWS regions across 4 continents.</p>
+      <section id="regions" class={styles.section}>
+        <div class={styles.lead}>
+          <h2 class={styles.sectionTitle}>Regions</h2>
+          <p class={styles.sectionSubtitle}>34 AWS regions. Use the region code as the first part of the path.</p>
+        </div>
+        <div class={styles.body}>
         <RegionTable />
+        </div>
       </section>
 
-      <section class={styles.section}>
-        <h2 class={styles.sectionTitle}>Data Source</h2>
-        <p class={styles.sectionSubtitle}>Pricing data is fetched directly from the official AWS EC2 Pricing API.</p>
+      <section id="data" class={styles.section}>
+        <div class={styles.lead}>
+          <h2 class={styles.sectionTitle}>Data source</h2>
+          <p class={styles.sectionSubtitle}>Prices come straight from the official AWS EC2 Pricing API.</p>
+        </div>
+        <div class={styles.body}>
 
-        <p class={styles.p}><span class={styles.strong}>Filtering</span></p>
-        <ul>
-          <li>Only <strong>Linux On-Demand</strong> pricing is included</li>
-          <li>Standard <code>BoxUsage</code> instances only (no Reserved, Savings Plans, Dedicated, or Spot)</li>
-          <li>Base Linux without pre-installed software (SQL, etc.)</li>
-          <li>No Windows, RHEL, SUSE, or other operating systems</li>
+        <p class={styles.p}><span class={styles.strong}>What is included</span></p>
+        <ul class={styles.list}>
+          <li>Linux On-Demand prices only</li>
+          <li>Standard <code>BoxUsage</code> instances. No Reserved, Savings Plans, Dedicated or Spot</li>
+          <li>Base Linux with no pre-installed software such as SQL Server</li>
+          <li>No Windows, RHEL, SUSE or other operating systems</li>
         </ul>
+        </div>
       </section>
 
-      <footer class={styles.footer}>
-        <span>MIT License</span>
-        <span>Data updated daily from AWS EC2 Pricing API</span>
-      </footer>
     </>
   );
 }

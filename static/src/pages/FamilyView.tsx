@@ -36,40 +36,41 @@ export default function FamilyView() {
   return (
     <div class={styles.container}>
       <nav class={styles.breadcrumb}>
-        <A href="/">Home</A>
-        <span> / </span>
-        <span>{params.region}/{params.family}</span>
+        <A href="/">Docs</A>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{params.region}/{params.family}</span>
       </nav>
 
       <Show when={data.loading}>
-        <p class={styles.loading}>Loading...</p>
+        <p class={styles.loading} role="status">Loading prices</p>
       </Show>
 
       <Show when={data.error}>
         <div class={styles.error}>
-          <h2>Not Found</h2>
-          <p>Family <code>{params.family}</code> not found in <code>{params.region}</code>.</p>
-          <A href="/">Back to docs</A>
+          <h2>Family not found</h2>
+          <p>We have no prices for the <code>{params.family}</code> family in <code>{params.region}</code>. Check the region and family name, then try again.</p>
+          <A href="/">Back to the docs</A>
         </div>
       </Show>
 
       <Show when={data()}>
         {(family) => (
           <>
-            <h2>{family().family}</h2>
+            <h1 class={styles.title}>{family().family}</h1>
             <p class={styles.subtitle}>
-              {family().instances.length} instances in {family().region} &mdash; sorted by price
+              {family().instances.length} instances in {family().region}, sorted by price
             </p>
 
+            <div class={styles.scroll}>
             <table class={styles.table}>
               <thead>
                 <tr>
-                  <th>Instance Type</th>
+                  <th>Instance type</th>
                   <th>vCPU</th>
                   <th>Memory</th>
                   <th>Storage</th>
                   <th>Network</th>
-                  <th>Price/hr</th>
+                  <th class={styles.num}>Price per hour</th>
                 </tr>
               </thead>
               <tbody>
@@ -94,12 +95,13 @@ export default function FamilyView() {
                 </For>
               </tbody>
             </table>
+            </div>
 
-            <div class={styles.apiLink}>
-              API: <a href={`/${params.region}/${params.family}.json`}>
+            <p class={styles.apiLink}>
+              JSON file: <a href={`/${params.region}/${params.family}.json`}>
                 /{params.region}/{params.family}.json
               </a>
-            </div>
+            </p>
           </>
         )}
       </Show>
